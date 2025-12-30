@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Kalkulator Jadian Bucin - Hitung Hari Pacaran Akurat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kalkulator Jadian Bucin online untuk menghitung sudah berapa lama pacaran dengan akurat sampai detik. Cek hari, bulan, tahun, dan hitung mundur anniversary spesialmu!">
+  <meta name="keywords" content="kalkulator jadian, hitung hari pacaran, kalkulator bucin, hitung hari jadian, anniversary counter, cek lama pacaran, mensiversary">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoVBL5gI9kLmbG0CsdTCSFjZEGGl5A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Kalkulator Jadian Bucin",
+      "description": "Hitung durasi hubungan cintamu dalam tahun, bulan, hari, jam, menit, dan detik. Temukan tanggal spesial berikutnya dan buat kartu ucapan yang bisa dibagikan!",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires HTML5 support"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Bagaimana cara kerja Kalkulator Jadian?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Anda hanya perlu memasukkan tanggal jadian Anda, dan alat kami akan secara otomatis menghitung durasi hubungan Anda dalam tahun, bulan, hari, jam, menit, dan bahkan detik secara real-time. Semuanya dihitung langsung di browser Anda tanpa menyimpan data pribadi."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Apa itu Mensiversary?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mensiversary adalah perayaan bulanan dari tanggal jadian. Jika anniversary adalah perayaan tahunan, maka mensiversary dirayakan setiap bulan untuk menandai momen spesial dalam hubungan."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Apakah kalkulator ini gratis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ya, Kalkulator Jadian Bucin ini 100% gratis untuk digunakan. Anda bisa menggunakannya kapan saja untuk mengecek durasi hubungan dan momen spesial berikutnya."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Bisakah saya membagikan hasilnya?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tentu saja! Kami menyediakan fitur 'Kartu Ucapan' yang bisa Anda personalisasi dengan foto sendiri dan mengunduhnya untuk dibagikan di media sosial seperti Instagram Story, TikTok, atau WhatsApp."
+        }
+      }]
+    }
+  </script>
+</head>
+<body class="bg-pink-50">
+  
+  <main class="min-h-screen w-full flex flex-col items-center justify-center p-4 text-gray-800">
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl shadow-pink-200/50 p-6 md:p-10 text-center">
+      
+      <h1 class="text-3xl md:text-4xl font-bold text-pink-600">Kalkulator Jadian Bucin</h1>
+      <p class="mt-2 text-gray-500">Cek sudah berapa lama hubunganmu, sampai ke detiknya!</p>
+  
+      <div class="mt-8">
+        <label for="date-input" class="block text-lg font-semibold text-gray-700 mb-2">Tanggal Jadian Kamu:</label>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <input 
+            id="date-input"
+            type="date"
+            class="w-full sm:w-64 p-3 border-2 border-pink-200 rounded-lg focus:ring-2 focus:ring-pink-400 focus:border-pink-400 transition"
+          />
+          <button 
+            id="calculate-btn"
+            disabled
+            class="px-8 py-3 bg-pink-500 text-white font-bold rounded-lg hover:bg-pink-600 transition-transform transform hover:scale-105 disabled:bg-gray-300 disabled:cursor-not-allowed disabled:transform-none">
+            💖 Hitung
+          </button>
+        </div>
+      </div>
+      
+      <div id="results-container" class="mt-10 hidden">
+        <h2 class="text-2xl font-bold text-gray-800">Kalian Sudah Bersama Selama...</h2>
+        
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-4 mt-4 text-center">
+            <div class="bg-pink-100 p-4 rounded-lg"><div id="years" class="text-3xl font-bold text-pink-600">0</div><div class="text-sm">Tahun</div></div>
+            <div class="bg-pink-100 p-4 rounded-lg"><div id="months" class="text-3xl font-bold text-pink-600">0</div><div class="text-sm">Bulan</div></div>
+            <div class="bg-pink-100 p-4 rounded-lg"><div id="days" class="text-3xl font-bold text-pink-600">0</div><div class="text-sm">Hari</div></div>
+            <div class="bg-pink-100 p-4 rounded-lg"><div id="hours" class="text-3xl font-bold text-pink-600">0</div><div class="text-sm">Jam</div></div>
+            <div class="bg-pink-100 p-4 rounded-lg"><div id="minutes" class="text-3xl font-bold text-pink-600">0</div><div class="text-sm">Menit</div></div>
+            <div class="bg-pink-100 p-4 rounded-lg"><div id="seconds" class="text-3xl font-bold text-pink-600 animate-pulse">0</div><div class="text-sm">Detik</div></div>
+        </div>
+        <p class="text-gray-600 mt-4">Total <span id="total-days" class="font-bold">0</span> hari telah kalian lewati bersama.</p>
+  
+        <div id="milestone-container" class="mt-8 bg-rose-100 border-l-4 border-rose-500 text-rose-700 p-4 rounded-r-lg">
+          <!-- Milestone content will be inserted here -->
+        </div>
+  
+        <!-- Share Card Section -->
+        <div class="mt-10 border-t pt-8">
+            <h3 class="text-2xl font-bold text-gray-800">Bagikan Momen Bahagiamu!</h3>
+            <p class="text-gray-500 mt-1">Buat kartu ucapan spesial untuk di-post di media sosial.</p>
+        
+            <!-- The actual card to be downloaded -->
+            <div id="shareCard" class="w-full max-w-md mx-auto mt-6 rounded-2xl p-6 text-white overflow-hidden shadow-lg" style="background: linear-gradient(135deg, #f871b5, #be185d);">
+                <div class="flex items-center justify-between">
+                    <div id="user-image-container">
+                        <div class="w-20 h-20 rounded-full bg-white/30 flex items-center justify-center">
+                            <span class="text-5xl">💖</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-semibold">Kita sudah bersama</p>
+                        <p id="card-total-days" class="text-5xl font-bold tracking-tighter">0</p>
+                        <p class="font-semibold">Hari Indah</p>
+                    </div>
+                </div>
+                <div class="mt-4 text-center border-t border-white/30 pt-3">
+                    <p id="card-start-date" class="text-sm">Sejak tanggal</p>
+                </div>
+            </div>
+            
+            <!-- Controls for the card -->
+            <div class="mt-6 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <div>
+                    <label for="photo-upload" class="cursor-pointer px-6 py-3 bg-white border-2 border-pink-500 text-pink-500 font-bold rounded-lg hover:bg-pink-50 transition">
+                        Ganti Foto
+                    </label>
+                    <input id="photo-upload" type="file" class="hidden" accept="image/*">
+                </div>
+                <button id="download-btn" class="px-6 py-3 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition disabled:bg-gray-400">
+                    <span id="download-btn-text">Unduh Kartu</span>
+                </button>
+            </div>
+        </div>
+  
+      </div>
+    </div>
+  
+    <section class="w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-10 mt-8 text-left">
+      <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">Hitung Hari Pacaran Kamu dengan Akurat!</h2>
+      <p class="text-gray-600 mb-4">
+        Selamat datang di <strong>Kalkulator Jadian Bucin</strong>, alat terbaik untuk para pasangan di Indonesia yang ingin merayakan setiap momen cinta mereka. Di dunia di mana istilah "Bucin" (Budak Cinta) menjadi bagian dari budaya, merayakan tanggal jadian bukan hanya soal anniversary tahunan. Kami paham bahwa setiap hari, bahkan setiap detik, sangat berarti.
+      </p>
+      <p class="text-gray-600 mb-4">
+        Alat ini dirancang khusus untuk menghitung sudah berapa lama pacaran dengan detail yang luar biasa: mulai dari tahun, bulan, hari, hingga detik yang terus berjalan. Ini bukan sekadar angka, tapi pengingat manis dari perjalanan cinta yang telah kalian lalui bersama.
+      </p>
+  
+      <h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Fitur Unggulan Kalkulator Jadian Kami</h3>
+      <ul class="list-disc list-inside text-gray-600 space-y-2">
+        <li><strong>Penghitung Real-time:</strong> Lihat detik-detik hubunganmu bertambah secara langsung. Sensasi melihat waktu berjalan menambah nuansa romantis!</li>
+        <li><strong>Hitung Mundur Momen Spesial:</strong> Kami tidak hanya memberitahu berapa lama kalian bersama, tapi juga mengingatkan kapan momen spesial berikutnya, seperti <em>mensiversary</em> atau anniversary ke-1000 hari.</li>
+        <li><strong>Kartu Ucapan Digital:</strong> Buat kartu ucapan yang indah dengan total hari jadian dan foto kalian berdua. Unduh dan bagikan langsung ke Instagram Story atau TikTok untuk menunjukkan betapa spesialnya hubungan kalian.</li>
+      </ul>
+  
+      <h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Cara Menggunakan Kalkulator Cinta Ini</h3>
+      <ol class="list-decimal list-inside text-gray-600 space-y-2">
+        <li><strong>Masukkan Tanggal Jadian:</strong> Pilih tanggal, bulan, dan tahun kapan hubungan kalian dimulai.</li>
+        <li><strong>Tekan Tombol "Hitung":</strong> Dalam sekejap, semua informasi detail tentang durasi hubunganmu akan muncul.</li>
+        <li><strong>Lihat Hasil & Rencanakan Perayaan:</strong> Cek sisa hari menuju momen spesial berikutnya dan jangan lupa siapkan kejutan untuk pasanganmu!</li>
+      </ol>
+    </section>
+  
+    <section class="w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-10 mt-8 text-left">
+      <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">Tanya Jawab (FAQ)</h2>
+      <div class="space-y-4">
+        <div>
+          <h4 class="font-semibold text-lg">Bagaimana cara kerja Kalkulator Jadian?</h4>
+          <p class="text-gray-600">Anda hanya perlu memasukkan tanggal jadian Anda, dan alat kami akan secara otomatis menghitung durasi hubungan Anda dalam tahun, bulan, hari, jam, menit, dan bahkan detik secara real-time. Semuanya dihitung langsung di browser Anda tanpa menyimpan data pribadi.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg">Apa itu Mensiversary?</h4>
+          <p class="text-gray-600">Mensiversary adalah perayaan bulanan dari tanggal jadian. Jika anniversary adalah perayaan tahunan, maka mensiversary dirayakan setiap bulan untuk menandai momen spesial dalam hubungan.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg">Apakah kalkulator ini gratis?</h4>
+          <p class="text-gray-600">Ya, Kalkulator Jadian Bucin ini 100% gratis untuk digunakan. Anda bisa menggunakannya kapan saja untuk mengecek durasi hubungan dan momen spesial berikutnya.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg">Bisakah saya membagikan hasilnya?</h4>
+          <p class="text-gray-600">Tentu saja! Kami menyediakan fitur 'Kartu Ucapan' yang bisa Anda personalisasi dengan foto sendiri dan mengunduhnya untuk dibagikan di media sosial seperti Instagram Story, TikTok, atau WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+  
+    <footer class="text-center text-gray-500 mt-6 pb-4">
+      Dibuat dengan ❤️ untuk para Bucin di seluruh Indonesia.
+    </footer>
+  </main>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const dateInput = document.getElementById('date-input');
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resultsContainer = document.getElementById('results-container');
+        
+        const yearsEl = document.getElementById('years');
+        const monthsEl = document.getElementById('months');
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const totalDaysEl = document.getElementById('total-days');
+        const milestoneContainer = document.getElementById('milestone-container');
+
+        const photoUpload = document.getElementById('photo-upload');
+        const downloadBtn = document.getElementById('download-btn');
+        const downloadBtnText = document.getElementById('download-btn-text');
+        const userImageContainer = document.getElementById('user-image-container');
+        const cardTotalDays = document.getElementById('card-total-days');
+        const cardStartDate = document.getElementById('card-start-date');
+
+        let intervalId;
+        let isDownloading = false;
+
+        function calculateDuration(start, end) {
+            let diff = end.getTime() - start.getTime();
+
+            const seconds = Math.floor((diff / 1000) % 60);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+            let tempDate = new Date(start);
+            let years = end.getFullYear() - tempDate.getFullYear();
+            let months = end.getMonth() - tempDate.getMonth();
+            let days = end.getDate() - tempDate.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            return { years, months, days, hours, minutes, seconds };
+        }
+
+        function findNextMilestone(startDate, now) {
+            const milestones = [];
+            const milestoneNames = {};
+
+            const specialDays = [100, 200, 300, 500, 1000, 1500, 2000, 3650];
+            for (const day of specialDays) {
+                const milestoneDate = new Date(startDate);
+                milestoneDate.setDate(milestoneDate.getDate() + day);
+                if (milestoneDate >= now) {
+                    milestones.push(milestoneDate);
+                    milestoneNames[milestoneDate.toISOString()] = `${day} Hari Jadian`;
+                }
+            }
+
+            for (let i = 1; i <= 24; i++) {
+                const milestoneDate = new Date(startDate);
+                milestoneDate.setMonth(milestoneDate.getMonth() + i);
+                if (milestoneDate >= now) {
+                    milestones.push(milestoneDate);
+                    milestoneNames[milestoneDate.toISOString()] = `Mensiversary ke-${i}`;
+                }
+            }
+
+            for (let i = 1; i <= 10; i++) {
+                const milestoneDate = new Date(startDate);
+                milestoneDate.setFullYear(milestoneDate.getFullYear() + i);
+                if (milestoneDate >= now) {
+                    milestones.push(milestoneDate);
+                    milestoneNames[milestoneDate.toISOString()] = `Anniversary ke-${i}`;
+                }
+            }
+            
+            if (milestones.length === 0) {
+                return null;
+            }
+
+            milestones.sort((a, b) => a.getTime() - b.getTime());
+            const nextMilestoneDate = milestones[0];
+            
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const milestoneDay = new Date(nextMilestoneDate.getFullYear(), nextMilestoneDate.getMonth(), nextMilestoneDate.getDate());
+            const diffTime = milestoneDay.getTime() - today.getTime();
+            const daysRemaining = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            return {
+                name: milestoneNames[nextMilestoneDate.toISOString()] || 'Momen Spesial',
+                date: nextMilestoneDate,
+                daysRemaining: daysRemaining
+            };
+        }
+
+        function getCalculationResult(startDate) {
+            const now = new Date();
+            const duration = calculateDuration(startDate, now);
+            const milestone = findNextMilestone(startDate, now);
+            const totalDays = Math.floor((now.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+            return { duration, milestone, totalDays };
+        }
+        
+        function updateUI(result) {
+            yearsEl.textContent = result.duration.years;
+            monthsEl.textContent = result.duration.months;
+            daysEl.textContent = result.duration.days;
+            hoursEl.textContent = result.duration.hours;
+            minutesEl.textContent = result.duration.minutes;
+            secondsEl.textContent = result.duration.seconds;
+            totalDaysEl.textContent = result.totalDays;
+
+            if (result.milestone) {
+                 milestoneContainer.innerHTML = `
+                    <h3 class="font-bold text-lg">Hitung Mundur Momen Spesial!</h3>
+                    ${result.milestone.daysRemaining > 0
+                        ? `<p class="mt-1">Tinggal <span class="font-bold text-xl">${result.milestone.daysRemaining}</span> hari lagi menuju <span class="font-bold">${result.milestone.name}</span> kalian pada tanggal ${result.milestone.date.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}.</p>`
+                        : `<p class="mt-1">Selamat! Hari ini adalah <span class="font-bold">${result.milestone.name}</span> kalian!</p>`
+                    }
+                `;
+            } else {
+                 milestoneContainer.innerHTML = `<h3 class="font-bold text-lg">Kalian luar biasa!</h3><p class="mt-1">Semua milestone terdekat sudah terlewati. Nikmati setiap momen!</p>`;
+            }
+
+            // Update Share Card
+            cardTotalDays.textContent = result.totalDays;
+            const startDate = new Date(dateInput.value);
+            cardStartDate.textContent = `Sejak ${startDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+        }
+        
+        function calculate() {
+            const startDateValue = dateInput.value;
+            if (!startDateValue) return;
+
+            const startDateObj = new Date(startDateValue + 'T00:00:00');
+            if (isNaN(startDateObj.getTime())) return;
+
+            resultsContainer.classList.remove('hidden');
+            resultsContainer.classList.add('animate-fade-in');
+
+            function update() {
+                const result = getCalculationResult(startDateObj);
+                updateUI(result);
+            }
+            
+            update();
+
+            clearInterval(intervalId);
+            intervalId = setInterval(update, 1000);
+        }
+
+        function onFileSelected(event) {
+            const input = event.target;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    userImageContainer.innerHTML = `<img src="${e.target.result}" alt="Foto pasangan" class="w-20 h-20 rounded-full object-cover border-4 border-white/50">`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        function downloadCard() {
+            const cardElement = document.getElementById('shareCard');
+            if (cardElement && !isDownloading) {
+                isDownloading = true;
+                downloadBtn.disabled = true;
+                downloadBtnText.textContent = 'Memproses...';
+
+                html2canvas(cardElement, {
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: null,
+                    scale: 2
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'kartu-jadian-kita.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                }).catch(err => {
+                    console.error('Error generating canvas:', err);
+                }).finally(() => {
+                    isDownloading = false;
+                    downloadBtn.disabled = false;
+                    downloadBtnText.textContent = 'Unduh Kartu';
+                });
+            }
+        }
+
+        dateInput.addEventListener('input', () => {
+            calculateBtn.disabled = !dateInput.value;
+            resultsContainer.classList.add('hidden');
+            clearInterval(intervalId);
+        });
+
+        calculateBtn.addEventListener('click', calculate);
+        photoUpload.addEventListener('change', onFileSelected);
+        downloadBtn.addEventListener('click', downloadCard);
+    });
+  </script>
+
+</body>
+</html>
